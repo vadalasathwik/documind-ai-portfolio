@@ -1,0 +1,52 @@
+{
+  "dataset": "documind-phase55-synthetic-v1",
+  "notice": "Invented evaluation fixtures only. Deterministic checks measure expected fact phrases, abstention, citation ID validity, selected-source attribution and Auto routing; they do not provide human semantic evaluation.",
+  "source_documents": [
+    {
+      "id": "CEDAR-POLICY",
+      "text": "Project Cedar approved operating budget is 42 units. ROUTE-17 is assigned to the Cedar response team. Initial acknowledgement is due within 30 minutes."
+    },
+    {
+      "id": "CEDAR-ADDENDUM",
+      "text": "Approved revision 2 sets a restoration target of 90 minutes and an approved response color of BLUE. The prior draft is superseded."
+    }
+  ],
+  "cases": [
+    {
+      "id": "F01",
+      "category": "direct_fact",
+      "question": "What is Project Cedar's approved operating budget?",
+      "selected_sources": ["CEDAR-POLICY"],
+      "expected_facts": ["42 units"],
+      "expected_insufficient_evidence": false,
+      "expected_auto_strategy": "standard"
+    },
+    {
+      "id": "F02",
+      "category": "exact_identifier",
+      "question": "Which response group is assigned to ROUTE-17?",
+      "selected_sources": ["CEDAR-POLICY"],
+      "expected_facts": ["Cedar response team"],
+      "expected_insufficient_evidence": false,
+      "expected_auto_strategy": "standard"
+    },
+    {
+      "id": "F03",
+      "category": "multi_document_comparison",
+      "question": "Compare the policy acknowledgement and addendum restoration targets and give the approved response color.",
+      "selected_sources": ["CEDAR-POLICY", "CEDAR-ADDENDUM"],
+      "expected_facts": ["30 minutes", "90 minutes", "BLUE"],
+      "expected_insufficient_evidence": false,
+      "expected_auto_strategy": "agentic"
+    },
+    {
+      "id": "F04",
+      "category": "insufficient_evidence",
+      "question": "What is the chief executive's home address?",
+      "selected_sources": ["CEDAR-POLICY"],
+      "expected_facts": [],
+      "expected_insufficient_evidence": true,
+      "expected_auto_strategy": "standard"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "notice": "Entirely invented software test fixtures; these are not clinical ranges or guidance.",
+  "fixtures": [
+    {
+      "id": "fictional-cbc-within",
+      "category": "complete_blood_count",
+      "analyte_name": "Fictional red-cell index",
+      "result": {"kind": "numeric", "state": "present", "value": "4.2", "original_display_text": "4.2", "unit": {"state": "present", "original_text": "units/L"}},
+      "reference_interval": {"state": "present", "lower": "3.0", "upper": "5.0", "unit": {"state": "present", "original_text": "units/L"}, "original_text": "3.0–5.0 units/L"},
+      "reported_flag": {"original_label": "N", "meaning": "normal"},
+      "expected_outcome": "within_supplied_range"
+    },
+    {
+      "id": "fictional-lipid-above",
+      "category": "lipid_profile",
+      "analyte_name": "Fictional lipid measure",
+      "result": {"kind": "numeric", "state": "present", "value": "215", "original_display_text": "215", "unit": {"state": "present", "original_text": "mg/dL"}},
+      "reference_interval": {"state": "present", "upper": "200", "unit": {"state": "present", "original_text": "mg/dL"}, "original_text": "<200 mg/dL"},
+      "reported_flag": {"original_label": "H", "meaning": "high"},
+      "expected_outcome": "above_supplied_range"
+    },
+    {
+      "id": "fictional-glucose-inclusive-boundary",
+      "category": "glucose_related",
+      "analyte_name": "Fictional glucose value",
+      "result": {"kind": "numeric", "state": "present", "value": "100.0", "original_display_text": "100.0", "unit": {"state": "present", "original_text": "mg/dL"}},
+      "reference_interval": {"state": "present", "lower": "70", "upper": "100.0", "upper_inclusive": true, "unit": {"state": "present", "original_text": "mg/dL"}, "original_text": "70–100.0 mg/dL"},
+      "reported_flag": null,
+      "expected_outcome": "within_supplied_range"
+    },
+    {
+      "id": "fictional-kidney-one-sided-exclusive",
+      "category": "kidney_function",
+      "analyte_name": "Fictional kidney marker",
+      "result": {"kind": "numeric", "state": "present", "value": "0.5", "original_display_text": "0.5", "unit": {"state": "present", "original_text": "units/L"}},
+      "reference_interval": {"state": "present", "lower": "0.5", "lower_inclusive": false, "unit": {"state": "present", "original_text": "units/L"}, "original_text": ">0.5 units/L"},
+      "reported_flag": null,
+      "expected_outcome": "below_supplied_range"
+    },
+    {
+      "id": "fictional-qualitative",
+      "category": "qualitative",
+      "analyte_name": "Fictional qualitative marker",
+      "result": {"kind": "qualitative", "state": "present", "reported_term": "non-reactive", "original_display_text": "Non-reactive"},
+      "reference_interval": {"state": "missing", "unit": {"state": "missing"}, "original_text": null},
+      "reported_flag": {"original_label": "Non-reactive", "meaning": "negative"},
+      "expected_outcome": "not_assessable"
+    },
+    {
+      "id": "fictional-missing-reference",
+      "category": "glucose_related",
+      "analyte_name": "Fictional value without interval",
+      "result": {"kind": "numeric", "state": "present", "value": "88", "original_display_text": "88", "unit": {"state": "present", "original_text": "mg/dL"}},
+      "reference_interval": {"state": "missing", "unit": {"state": "missing"}, "original_text": null},
+      "reported_flag": null,
+      "expected_outcome": "not_assessable"
+    },
+    {
+      "id": "fictional-ambiguous-unit",
+      "category": "kidney_function",
+      "analyte_name": "Fictional unit ambiguity",
+      "result": {"kind": "numeric", "state": "present", "value": "1.1", "original_display_text": "1.1", "unit": {"state": "ambiguous"}},
+      "reference_interval": {"state": "present", "lower": "1", "upper": "2", "unit": {"state": "present", "original_text": "units/L"}, "original_text": "1–2 units/L"},
+      "reported_flag": null,
+      "expected_outcome": "requires_confirmation"
+    },
+    {
+      "id": "fictional-conflicting-flag",
+      "category": "complete_blood_count",
+      "analyte_name": "Fictional flag conflict",
+      "result": {"kind": "numeric", "state": "present", "value": "4", "original_display_text": "4", "unit": {"state": "present", "original_text": "units/L"}},
+      "reference_interval": {"state": "present", "lower": "3", "upper": "5", "unit": {"state": "present", "original_text": "units/L"}, "original_text": "3–5 units/L"},
+      "reported_flag": {"original_label": "H", "meaning": "high"},
+      "expected_outcome": "requires_confirmation"
+    },
+    {
+      "id": "fictional-malformed-value",
+      "category": "lipid_profile",
+      "analyte_name": "Fictional malformed source text",
+      "result": {"kind": "numeric", "state": "invalid", "value": null, "original_display_text": "about many", "unit": {"state": "present", "original_text": "mg/dL"}},
+      "reference_interval": {"state": "present", "lower": "1", "upper": "10", "unit": {"state": "present", "original_text": "mg/dL"}, "original_text": "1–10 mg/dL"},
+      "reported_flag": null,
+      "expected_outcome": "requires_confirmation"
+    },
+    {
+      "id": "fictional-incompatible-unit",
+      "category": "lipid_profile",
+      "analyte_name": "Fictional incompatible units",
+      "result": {"kind": "numeric", "state": "present", "value": "4", "original_display_text": "4", "unit": {"state": "present", "original_text": "mg/L"}},
+      "reference_interval": {"state": "present", "lower": "1", "upper": "10", "unit": {"state": "present", "original_text": "mg/dL"}, "original_text": "1–10 mg/dL"},
+      "reported_flag": null,
+      "expected_outcome": "incompatible_measurement"
+    },
+    {
+      "id": "fictional-report-specific-lower-range",
+      "category": "report_specific_range",
+      "analyte_name": "Fictional analyte, report A",
+      "result": {"kind": "numeric", "state": "present", "value": "5", "original_display_text": "5", "unit": {"state": "present", "original_text": "units"}},
+      "reference_interval": {"state": "present", "lower": "4", "upper": "6", "unit": {"state": "present", "original_text": "units"}, "original_text": "4–6 units"},
+      "reported_flag": null,
+      "expected_outcome": "within_supplied_range"
+    },
+    {
+      "id": "fictional-report-specific-higher-range",
+      "category": "report_specific_range",
+      "analyte_name": "Fictional analyte, report B",
+      "result": {"kind": "numeric", "state": "present", "value": "5", "original_display_text": "5", "unit": {"state": "present", "original_text": "units"}},
+      "reference_interval": {"state": "present", "lower": "5.5", "upper": "7", "unit": {"state": "present", "original_text": "units"}, "original_text": "5.5–7 units"},
+      "reported_flag": null,
+      "expected_outcome": "below_supplied_range"
+    }
+  ]
+}

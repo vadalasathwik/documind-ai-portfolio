@@ -1,0 +1,15 @@
+DROP INDEX medical_prescription_revisions_owner_entity;
+DROP INDEX medical_prescription_evidence_owner_source;
+DROP INDEX medical_prescription_medications_owner_prescription;
+DROP INDEX medical_prescriptions_owner_record_date;
+DROP INDEX medical_observation_context_owner_key;
+DROP INDEX medical_prescribed_medication_revision_sequence;
+DROP INDEX medical_prescription_revision_sequence;
+DROP TABLE medical_prescription_revisions;
+DROP TABLE medical_prescription_evidence;
+DROP TABLE medical_prescribed_medications;
+DROP TABLE medical_prescriptions;
+DROP TABLE medical_observation_context;
+DROP INDEX medical_evidence_owner_evidence_observation;
+DROP INDEX medical_documents_owner_record_document;
+DELETE FROM schema_migrations WHERE version = 5;

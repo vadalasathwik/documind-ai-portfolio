@@ -1,0 +1,54 @@
+# Local settings and sensitive data
+.env
+.env.*
+!.env.example
+secrets/
+data/
+uploads/
+tmp/
+temp/
+logs/
+*.log
+*.tmp
+*.sqlite3
+*.db
+*.dump
+postgres-data/
+pgdata/
+pg_wal/
+postmaster.pid
+postmaster.opts
+vector-data/
+indexes/
+models/
+ollama-models/
+
+# Python
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage.xml
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next*/
+out/
+dist/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+frontend/playwright-report/
+frontend/test-results/
+
+# Editors and operating system
+.DS_Store
+.idea/
+.vscode/
+*.swp

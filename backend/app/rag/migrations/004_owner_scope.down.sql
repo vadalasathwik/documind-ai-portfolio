@@ -1,0 +1,16 @@
+DROP POLICY IF EXISTS document_chunks_owner_policy ON document_chunks;
+DROP POLICY IF EXISTS indexing_jobs_owner_policy ON indexing_jobs;
+DROP POLICY IF EXISTS rag_documents_owner_policy ON rag_documents;
+ALTER TABLE document_chunks NO FORCE ROW LEVEL SECURITY;
+ALTER TABLE indexing_jobs NO FORCE ROW LEVEL SECURITY;
+ALTER TABLE rag_documents NO FORCE ROW LEVEL SECURITY;
+ALTER TABLE document_chunks DISABLE ROW LEVEL SECURITY;
+ALTER TABLE indexing_jobs DISABLE ROW LEVEL SECURITY;
+ALTER TABLE rag_documents DISABLE ROW LEVEL SECURITY;
+DROP INDEX IF EXISTS document_chunks_owner_scope_idx;
+DROP INDEX IF EXISTS indexing_jobs_owner_queue_idx;
+DROP INDEX IF EXISTS rag_documents_owner_idx;
+ALTER TABLE document_chunks DROP COLUMN IF EXISTS owner_id;
+ALTER TABLE indexing_jobs DROP COLUMN IF EXISTS owner_id;
+ALTER TABLE rag_documents DROP COLUMN IF EXISTS owner_id;
+DELETE FROM schema_migrations WHERE version=4;
